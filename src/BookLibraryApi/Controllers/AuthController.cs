@@ -30,7 +30,7 @@ public class AuthController : ControllerBase
         {
             Username = dto.Username,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-            Role = "Admin"
+            Role = "User"
         };
 
         _db.Users.Add(user);

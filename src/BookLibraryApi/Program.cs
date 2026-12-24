@@ -86,12 +86,23 @@ using (var scope = app.Services.CreateScope())
 
     if (!db.Users.Any(u => u.Role == "Admin"))
     {
+        var adminUsername = builder.Configuration["Admin:Username"];
+        var adminPassword = builder.Configuration["Admin:Password"];
+
+        if (string.IsNullOrWhiteSpace(adminUsername) ||
+            string.IsNullOrWhiteSpace(adminPassword))
+        {
+            throw new InvalidOperationException(
+                "Admin credentials are missing from configuration.");
+        }
+
         db.Users.Add(new BookLibraryApi.Models.User
         {
-            Username = "admin",
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+            Username = adminUsername,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(adminPassword),
             Role = "Admin"
         });
+
         db.SaveChanges();
     }
 }
